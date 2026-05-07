@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sequence Alignment App — CSC 442</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+</head>
+<body>
+
+<header>
+  <div class="badge">CSC 442 — Computational Biology</div>
+  <h1>🧬 Sequence Alignment App</h1>
+  <p>Needleman-Wunsch (Global) &nbsp;·&nbsp; Smith-Waterman (Local)</p>
+</header>
+
+<div class="container">
+
+  <!-- LEFT PANEL -->
+  <div class="panel-left">
+
+    <div class="card">
+      <div class="card-title">👤 Username</div>
+      <input type="text" id="username" placeholder="Enter your username" class="input-field"/>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🧬 Sequence 1</div>
+      <div class="upload-row">
+        <input type="file" id="file1" accept=".txt,.fasta,.fa" style="display:none"
+               onchange="handleUpload(event, 'seq1')"/>
+        <button class="btn-secondary" onclick="document.getElementById('file1').click()">
+          📁 Upload File
+        </button>
+        <span id="file1info" class="file-info"></span>
+      </div>
+      <textarea id="seq1" class="input-field seq-input"
+        placeholder="Enter DNA/RNA sequence...&#10;Also accepts FASTA format."
+        ondragover="event.preventDefault()"
+        ondrop="handleDrop(event, 'seq1')"></textarea>
+      <p class="hint">💡 You can also drag and drop a file directly onto this box</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🧬 Sequence 2</div>
+      <div class="upload-row">
+        <input type="file" id="file2" accept=".txt,.fasta,.fa" style="display:none"
+               onchange="handleUpload(event, 'seq2')"/>
+        <button class="btn-secondary" onclick="document.getElementById('file2').click()">
+          📁 Upload File
+        </button>
+        <span id="file2info" class="file-info"></span>
+      </div>
+      <textarea id="seq2" class="input-field seq-input"
+        placeholder="Enter DNA/RNA sequence...&#10;Also accepts FASTA format."
+        ondragover="event.preventDefault()"
+        ondrop="handleDrop(event, 'seq2')"></textarea>
+      <p class="hint">💡 You can also drag and drop a file directly onto this box</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚙️ Alignment Type</div>
+      <label class="algo-option">
+        <input type="radio" name="algorithm" value="global" checked/>
+        <div>
+          <strong>Global — Needleman-Wunsch</strong>
+          <small>Aligns the full length of both sequences end to end</small>
+        </div>
+      </label>
+      <label class="algo-option">
+        <input type="radio" name="algorithm" value="local"/>
+        <div>
+          <strong>Local — Smith-Waterman</strong>
+          <small>Finds the best matching region within the sequences</small>
+        </div>
+      </label>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🎯 Scoring Parameters</div>
+      <div class="scores-row">
+        <div class="score-box">
+          <label>Match</label>
+          <input type="number" id="match" value="1" class="score-input"/>
+        </div>
+        <div class="score-box">
+          <label>Mismatch</label>
+          <input type="number" id="mismatch" value="-1" class="score-input"/>
+        </div>
+        <div class="score-box">
+          <label>Gap</label>
+          <input type="number" id="gap" value="-2" class="score-input"/>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-analyse" onclick="runAlignment()">⚡ RUN ALIGNMENT</button>
+    <button class="btn-secondary full-width" style="margin-top:8px"
+            onclick="openHistory()">📚 View History</button>
+
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="panel-right" id="resultsPanel">
+    <div class="placeholder">
+      <div style="font-size:48px;margin-bottom:16px">🧬</div>
+      Enter two sequences and click Run Alignment to begin.
+    </div>
+  </div>
+
+</div>
+
+<!-- HISTORY MODAL -->
+<div id="historyModal" class="modal" style="display:none">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2>📚 Alignment History</h2>
+      <button onclick="closeHistory()" class="close-btn">✕</button>
+    </div>
+    <div id="historyContent"></div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
